@@ -6,8 +6,10 @@ const Login = () => {
   const styles = useStyles();
 
   return (
-    <SafeAreaWrapper style={styles.container}>
-      <Typography text="Login" titleSize="h1" />
+    <SafeAreaWrapper style={[styles.container]}>
+      <Typography text="Acme Dashboard" titleSize="h1" />
+      <Typography text="Welcome back! Please login" secondary />
+      <Typography text="to continue" secondary />
     </SafeAreaWrapper>
   );
 };

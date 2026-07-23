@@ -1,6 +1,8 @@
+import { useThemeStore } from "@/store/themeStore";
 import { StyleSheet } from "react-native";
 
-const useStyles = (titleSize?: "h1" | "h2" | "h3") => {
+const useStyles = (titleSize?: "h1" | "h2" | "h3", secondary?: boolean) => {
+  const colors = useThemeStore((state) => state.colors);
   const fontSize = () => {
     switch (titleSize) {
       case "h1":
@@ -10,14 +12,15 @@ const useStyles = (titleSize?: "h1" | "h2" | "h3") => {
       case "h3":
         return 18;
       default:
-        return 18;
+        return 16;
     }
   };
 
   return StyleSheet.create({
     textStyle: {
-      fontWeight: "bold",
+      fontWeight: secondary ? "500" : "bold",
       fontSize: fontSize(),
+      color: secondary ? "grey" : colors.text,
     },
   });
 };
