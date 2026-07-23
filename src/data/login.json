@@ -6,6 +6,7 @@
     "id": 1,
     "name": "John Doe",
     "email": "john.doe@example.com",
+    "password": "John@123",
     "profileImage": "https://i.pravatar.cc/150?img=12"
   }
 }
