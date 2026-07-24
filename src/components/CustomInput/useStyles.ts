@@ -7,7 +7,8 @@ export const useStyles = () => {
   return StyleSheet.create({
     container: {
       flex: 1,
-      marginBottom: 16,
+      marginBottom: 15,
+      maxHeight: 85,
     },
     label: {
       fontSize: 14,

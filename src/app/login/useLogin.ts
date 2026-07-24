@@ -17,12 +17,12 @@ const validationSchema = Yup.object().shape({
 });
 
 const useLogin = () => {
-  const [rememberMe, setRememberMe] = useState(false);
-  const router = useRouter();
-  const { login } = useUserStore();
-
   const savedEmail = storage.getString("remembered_email") || "";
   const savedPassword = storage.getString("remembered_password") || "";
+  const initialRememberMe = savedEmail.length > 0 && savedPassword.length > 0;
+  const [rememberMe, setRememberMe] = useState(initialRememberMe);
+  const router = useRouter();
+  const { login } = useUserStore();
 
   const formik = useFormik({
     initialValues: {

@@ -1,5 +1,6 @@
 import CustomInput from "@/components/CustomInput";
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
+import SideDrawer from "@/components/SideDrawer";
 import StatCard from "@/components/StatCard";
 import Typography from "@/components/Typography";
 import UserListItem from "@/components/UserListItem";
@@ -20,6 +21,7 @@ const Dashboard = () => {
   const { colors } = useThemeStore();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const filteredUsers = usersData.filter((user) => {
     const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
@@ -30,6 +32,12 @@ const Dashboard = () => {
 
   return (
     <SafeAreaWrapper style={styles.container}>
+      {/* Side Drawer Component */}
+      <SideDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+      />
+
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingBottom: 20 }}
@@ -37,7 +45,11 @@ const Dashboard = () => {
       >
         {/* Header */}
         <View style={styles.headerContainer}>
-          <TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setIsDrawerOpen(true)}
+            activeOpacity={0.7}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
             <Feather name="menu" size={28} color={colors.text} />
           </TouchableOpacity>
           <View style={styles.headerRight}>

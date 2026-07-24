@@ -7,17 +7,12 @@ const useStyles = () => {
   return StyleSheet.create({
     container: {
       backgroundColor: colors.background,
-      alignItems: "center",
       justifyContent: "center",
       paddingHorizontal: 20,
     },
     img: {
       height: 100,
       width: 100,
-    },
-    formWrapper: {
-      width: "100%",
-      marginTop: 40,
     },
     optionsRow: {
       flexDirection: "row",
@@ -121,6 +116,11 @@ const useStyles = () => {
     socialLogo: {
       height: 20,
       width: 20,
+    },
+    infoWrapper: {
+      alignItems: "center",
+      marginBottom: 20,
+      rowGap: 5,
     },
   });
 };

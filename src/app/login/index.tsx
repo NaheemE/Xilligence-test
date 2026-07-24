@@ -15,65 +15,62 @@ const Login = () => {
   const { formik, rememberMe, setRememberMe } = useLogin();
 
   return (
-    <SafeAreaWrapper style={styles.container}>
-      <Image style={styles.img} source={Logo} />
-      <Typography text="Acme Dashboard" titleSize="h1" />
-      <Typography text="Welcome back! Please login" secondary />
-      <Typography text="to continue" secondary />
+    <SafeAreaWrapper style={styles.container} bottomPadding>
+      <View style={styles.infoWrapper}>
+        <Image style={styles.img} source={Logo} />
+        <Typography text="Acme Dashboard" titleSize="h1" />
+        <Typography text="Welcome back! Please login" secondary />
+        <Typography text="to continue" secondary />
+      </View>
+      <CustomInput
+        label="Email"
+        placeholder="Enter your email"
+        iconName="mail"
+        keyboardType="email-address"
+        autoCapitalize="none"
+        value={formik.values.email}
+        onChangeText={formik.handleChange("email")}
+        onBlur={formik.handleBlur("email")}
+        error={formik.errors.email}
+        touched={formik.touched.email}
+      />
 
-      <View style={styles.formWrapper}>
-        <CustomInput
-          label="Email"
-          placeholder="Enter your email"
-          iconName="mail"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          value={formik.values.email}
-          onChangeText={formik.handleChange("email")}
-          onBlur={formik.handleBlur("email")}
-          error={formik.errors.email}
-          touched={formik.touched.email}
-        />
+      <CustomInput
+        label="Password"
+        placeholder="Enter your password"
+        iconName="lock"
+        isPassword
+        value={formik.values.password}
+        onChangeText={formik.handleChange("password")}
+        onBlur={formik.handleBlur("password")}
+        error={formik.errors.password}
+        touched={formik.touched.password}
+      />
 
-        <CustomInput
-          label="Password"
-          placeholder="Enter your password"
-          iconName="lock"
-          isPassword
-          value={formik.values.password}
-          onChangeText={formik.handleChange("password")}
-          onBlur={formik.handleBlur("password")}
-          error={formik.errors.password}
-          touched={formik.touched.password}
-        />
-
-        <View style={styles.optionsRow}>
-          <TouchableOpacity
-            style={styles.checkboxContainer}
-            onPress={() => setRememberMe((prev) => !prev)}
-            activeOpacity={0.7}
-          >
-            <View
-              style={[styles.checkbox, rememberMe && styles.checkboxChecked]}
-            >
-              {rememberMe && <Feather name="check" size={14} color="#FFFFFF" />}
-            </View>
-            <Text style={styles.checkboxText}>Remember Me</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity activeOpacity={0.7}>
-            <Text style={styles.forgotText}>Forgot Password?</Text>
-          </TouchableOpacity>
-        </View>
-
+      <View style={styles.optionsRow}>
         <TouchableOpacity
-          style={styles.loginBtn}
-          activeOpacity={0.8}
-          onPress={() => formik.handleSubmit()}
+          style={styles.checkboxContainer}
+          onPress={() => setRememberMe((prev) => !prev)}
+          activeOpacity={0.7}
         >
-          <Text style={styles.loginBtnText}>Login</Text>
+          <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
+            {rememberMe && <Feather name="check" size={14} color="#FFFFFF" />}
+          </View>
+          <Text style={styles.checkboxText}>Remember Me</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.7}>
+          <Text style={styles.forgotText}>Forgot Password?</Text>
         </TouchableOpacity>
       </View>
+
+      <TouchableOpacity
+        style={styles.loginBtn}
+        activeOpacity={0.8}
+        onPress={() => formik.handleSubmit()}
+      >
+        <Text style={styles.loginBtnText}>Login</Text>
+      </TouchableOpacity>
 
       <View style={{ width: "100%" }}>
         {/* Divider */}
