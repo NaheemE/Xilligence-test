@@ -64,10 +64,7 @@ const Users = () => {
             lastName={item.lastName}
             email={item.email}
             onPress={() =>
-              router.push({
-                pathname: "/userDetail",
-                params: item,
-              })
+              router.push({ pathname: "/userDetail", params: item })
             }
           />
         )}
