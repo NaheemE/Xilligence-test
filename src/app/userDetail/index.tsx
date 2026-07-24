@@ -1,10 +1,10 @@
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
+import TouchableIcon from "@/components/TouchableIcon";
 import Typography from "@/components/Typography";
 import { useThemeStore } from "@/store/themeStore";
-import { Feather } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
 import useStyles from "./useStyles";
 import { userData } from "./userData";
 
@@ -17,16 +17,14 @@ const UserDetail = () => {
   return (
     <SafeAreaWrapper style={styles.container}>
       <View style={styles.topSection}>
-        <TouchableOpacity
+        <TouchableIcon
           onPress={() => router.back()}
           style={styles.backButton}
-          activeOpacity={0.7}
-        >
-          <Feather name="arrow-left" size={24} color="#1F2937" />
-        </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.7}>
-          <Feather name="more-vertical" size={24} color="#1F2937" />
-        </TouchableOpacity>
+          name="arrow-left"
+          size={24}
+          color="#1F2937"
+        />
+        <TouchableIcon name="more-vertical" size={24} color="#1F2937" />
       </View>
 
       <View style={styles.cardContainer}>
@@ -42,7 +40,11 @@ const UserDetail = () => {
             <View style={styles.infoList}>
               {userData(user).map((item, index) => (
                 <View key={index} style={styles.infoRow}>
-                  <Feather name={item.iconName} size={18} color={colors.text} />
+                  <TouchableIcon
+                    name={item.iconName}
+                    size={18}
+                    color={colors.text}
+                  />
                   <View style={styles.rowContent}>
                     <Text style={styles.rowLabel}>{item.label}</Text>
                     {item.isLink ? (
