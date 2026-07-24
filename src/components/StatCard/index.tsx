@@ -1,10 +1,8 @@
-import { StatCardData } from "@/data/statCardsData";
+import { StatCardType } from "@/types/status";
 import { Feather } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 import Typography from "../Typography";
 import useStyles from "./useStyles";
-
-type StatCardProps = Omit<StatCardData, "id">;
 
 const StatCard = ({
   title,
@@ -13,7 +11,7 @@ const StatCard = ({
   iconName,
   color,
   bgColor,
-}: StatCardProps) => {
+}: StatCardType) => {
   const styles = useStyles();
 
   return (

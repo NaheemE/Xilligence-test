@@ -6,8 +6,9 @@ import UserListItem from "@/components/UserListItem";
 import usersData from "@/data/users.json";
 import { useThemeStore } from "@/store/themeStore";
 import useUsersStyles from "@/styles/useUsersStyles";
+import { filterUsers } from "@/utils/filterUsers";
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { FlatList, KeyboardAvoidingView, View } from "react-native";
 
 const Users = () => {
@@ -16,16 +17,7 @@ const Users = () => {
   const { colors } = useThemeStore();
   const router = useRouter();
 
-  const filteredUsers = useMemo(() => {
-    if (!searchQuery.trim()) return usersData;
-    const query = searchQuery.toLowerCase();
-    return usersData.filter(
-      (user) =>
-        user.firstName.toLowerCase().includes(query) ||
-        user.lastName.toLowerCase().includes(query) ||
-        user.email.toLowerCase().includes(query),
-    );
-  }, [searchQuery]);
+  const filteredUsers = filterUsers(usersData, searchQuery);
 
   return (
     <SafeAreaWrapper style={styles.container}>

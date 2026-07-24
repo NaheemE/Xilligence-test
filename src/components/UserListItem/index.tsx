@@ -27,7 +27,6 @@ const UserListItem = ({
       activeOpacity={0.7}
     >
       <Image source={{ uri: "" }} style={styles.avatar} contentFit="cover" />
-
       <View style={styles.infoContainer}>
         <Typography text={`${firstName} ${lastName}`} titleSize="h4" />
         <Typography text={email} titleSize="h5" secondary />

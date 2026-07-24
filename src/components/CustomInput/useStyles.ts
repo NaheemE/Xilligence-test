@@ -38,6 +38,12 @@ export const useStyles = () => {
       marginLeft: 10,
       padding: 4,
     },
+    errorText: {
+      color: "#ef4444",
+      fontSize: 12,
+      marginTop: 4,
+      marginLeft: 4,
+    },
   });
 };
 

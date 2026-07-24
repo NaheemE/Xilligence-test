@@ -1,7 +1,7 @@
-export interface UserType {
-  id: string | number;
+export type UserType = {
+  id: number;
   firstName: string;
   lastName: string;
   email: string;
-  supporUrl?: string;
-}
+  supportUrl?: string;
+};

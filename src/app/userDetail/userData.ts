@@ -23,7 +23,7 @@ export const userData = (user: UserType) => {
     {
       label: "Support URL",
       iconName: "link" as const,
-      value: user.supporUrl || "https://reqres.in/#support-heading",
+      value: user.supportUrl || "https://reqres.in/#support-heading",
       isLink: true,
     },
   ];

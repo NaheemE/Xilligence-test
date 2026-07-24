@@ -1,16 +1,6 @@
-import { Feather } from "@expo/vector-icons";
+import { StatCardType } from "@/types/status";
 
-export type StatCardData = {
-  id: string;
-  title: string;
-  value: string;
-  change: string;
-  iconName: keyof typeof Feather.glyphMap;
-  color: string;
-  bgColor: string;
-};
-
-export const statCardsData: StatCardData[] = [
+export const statCardsData: StatCardType[] = [
   {
     id: "1",
     title: "Total Sales",

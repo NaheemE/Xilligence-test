@@ -1,13 +1,8 @@
 import { useThemeStore } from "@/store/themeStore";
 import { Feather } from "@expo/vector-icons";
 import { useState } from "react";
-import {
-  Text,
-  TextInput,
-  TextInputProps,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Text, TextInput, TextInputProps, View } from "react-native";
+import TouchableIcon from "../TouchableIcon";
 import useStyles from "./useStyles";
 
 interface CustomInputProps extends TextInputProps {
@@ -26,9 +21,9 @@ const CustomInput = ({
   touched,
   ...props
 }: CustomInputProps) => {
+  const [isSecure, setIsSecure] = useState(isPassword);
   const styles = useStyles();
   const { colors } = useThemeStore();
-  const [isSecure, setIsSecure] = useState(isPassword);
 
   return (
     <View style={styles.container}>
@@ -37,7 +32,7 @@ const CustomInput = ({
       <View
         style={[
           styles.inputContainer,
-          touched && error ? { borderColor: "#ef4444" } : {},
+          touched && error && { borderColor: "#ef4444" },
         ]}
       >
         {iconName && (
@@ -48,40 +43,23 @@ const CustomInput = ({
             style={styles.icon}
           />
         )}
-
         <TextInput
           style={styles.input}
           placeholderTextColor={colors.border}
           secureTextEntry={isSecure}
           {...props}
         />
-
         {isPassword && (
-          <TouchableOpacity
+          <TouchableIcon
             onPress={() => setIsSecure(!isSecure)}
             style={styles.rightIcon}
-          >
-            <Feather
-              name={isSecure ? "eye-off" : "eye"}
-              size={20}
-              color={colors.border}
-            />
-          </TouchableOpacity>
+            name={isSecure ? "eye-off" : "eye"}
+            size={20}
+            color={colors.border}
+          />
         )}
       </View>
-
-      {touched && error && (
-        <Text
-          style={{
-            color: "#ef4444",
-            fontSize: 12,
-            marginTop: 4,
-            marginLeft: 4,
-          }}
-        >
-          {error}
-        </Text>
-      )}
+      {touched && error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
 };

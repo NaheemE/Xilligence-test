@@ -91,7 +91,6 @@ const Login = () => {
           </TouchableOpacity>
 
           <View style={{ width: "100%" }}>
-            {/* Divider */}
             <View style={styles.dividerContainer}>
               <View style={styles.dividerLine} />
               <Text style={styles.dividerText}>or continue with</Text>

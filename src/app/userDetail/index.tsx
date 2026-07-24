@@ -2,6 +2,7 @@ import SafeAreaWrapper from "@/components/SafeAreaWrapper";
 import TouchableIcon from "@/components/TouchableIcon";
 import Typography from "@/components/Typography";
 import { useThemeStore } from "@/store/themeStore";
+import { UserType } from "@/types/user";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Text, View } from "react-native";
@@ -9,10 +10,21 @@ import useStyles from "./useStyles";
 import { userData } from "./userData";
 
 const UserDetail = () => {
-  const user = useLocalSearchParams();
+  const params = useLocalSearchParams<{
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    supportUrl?: string;
+  }>();
   const router = useRouter();
   const styles = useStyles();
   const colors = useThemeStore((state) => state.colors);
+
+  const user: UserType = {
+    ...params,
+    id: Number(params.id),
+  };
 
   return (
     <SafeAreaWrapper style={styles.container}>

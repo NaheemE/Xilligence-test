@@ -10,25 +10,21 @@ import usersData from "@/data/users.json";
 import { useThemeStore } from "@/store/themeStore";
 import { useUserStore } from "@/store/userStore";
 import useDashboardStyles from "@/styles/useDashboardStyles";
+import { filterUsers } from "@/utils/filterUsers";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, ScrollView, Text, View } from "react-native";
 
 const Dashboard = () => {
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const styles = useDashboardStyles();
   const { user } = useUserStore();
   const { colors } = useThemeStore();
   const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const filteredUsers = usersData.filter((user) => {
-    const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
-    const email = user.email.toLowerCase();
-    const query = searchQuery.toLowerCase();
-    return fullName.includes(query) || email.includes(query);
-  });
+  const filteredUsers = filterUsers(usersData, searchQuery);
 
   return (
     <SafeAreaWrapper style={styles.container}>
@@ -73,7 +69,6 @@ const Dashboard = () => {
 
           <Typography text="Hello," titleSize="h3" />
           <Typography text={user ? `${user?.name} 👋` : ""} titleSize="h1" />
-
           <View style={{ marginTop: 20 }}>
             <CustomInput
               placeholder="Search users..."
@@ -84,9 +79,9 @@ const Dashboard = () => {
           </View>
 
           <View style={styles.cardWrapper}>
-            {statCardsData.map((stat) => (
+            {statCardsData.map((stat, index) => (
               <StatCard
-                key={stat.id}
+                key={index}
                 title={stat.title}
                 value={stat.value}
                 change={stat.change}
