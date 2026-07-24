@@ -92,6 +92,9 @@ const Dashboard = () => {
                 firstName={user.firstName}
                 lastName={user.lastName}
                 email={user.email}
+                onPress={() =>
+                  router.push({ pathname: "/userDetail", params: user })
+                }
               />
             ))
           ) : (

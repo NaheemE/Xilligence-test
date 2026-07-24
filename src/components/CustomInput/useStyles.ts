@@ -6,6 +6,7 @@ export const useStyles = () => {
 
   return StyleSheet.create({
     container: {
+      flex: 1,
       marginBottom: 16,
     },
     label: {

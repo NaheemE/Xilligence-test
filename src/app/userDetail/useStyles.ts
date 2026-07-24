@@ -1,7 +1,7 @@
 import { useThemeStore } from "@/store/themeStore";
 import { StyleSheet } from "react-native";
 
-const usersStyles = () => {
+const useStyles = () => {
   const colors = useThemeStore((state) => state.colors);
 
   return StyleSheet.create({
@@ -12,4 +12,4 @@ const usersStyles = () => {
   });
 };
 
-export default usersStyles;
+export default useStyles;
