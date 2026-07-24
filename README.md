@@ -1,56 +1,113 @@
-# Welcome to your Expo app 👋
+# Acme Dashboard & Users Directory App 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A premium, state-of-the-art React Native / Expo application featuring a user directory, stat dashboard, custom drawers, responsive layouts, and dynamic light/dark mode toggling.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Key Features
 
-   ```bash
-   npm install
-   ```
+1. **Dashboard & Metrics**:
+   - Dynamic stat cards illustrating metrics like total sales, revenue, orders, and customer trends.
+   - Clean, grid-based card layout.
+2. **Users Directory**:
+   - Dynamic list rendering (`FlatList`) with real-time text filter (first name, last name, email).
+   - Clean profile avatars and navigation to details.
+3. **User Details**:
+   - Curved header arc implemented natively for 60fps performance on low-end devices.
+   - Counter-scaled details card layout displaying user information.
+4. **Authentication & Persistence**:
+   - Form validation powered by **Formik** & **Yup**.
+   - "Remember Me" credential preservation via high-speed **MMKV** storage.
+5. **Interactive Sidebar Drawer**:
+   - Animated Settings/Menu drawer.
+   - **Dark Mode** toggle switch and a **Log Out** button.
+   - Safe-area layout to clear notches, punch-holes, and system navigation bars.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Tech Stack & Architecture
 
-In the output, you'll find options to open the app in a
+- **Framework**: [Expo (v57.0.0)](https://docs.expo.dev/) & React Native.
+- **Routing**: [Expo Router](https://docs.expo.dev/router/introduction/) (File-based navigation: Tabs + Stack).
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand) (Super-lightweight state stores).
+- **Storage**: [react-native-mmkv](https://github.com/mrousavy/react-native-mmkv) (Fastest persistent key-value store).
+- **Forms & Validation**: Formik + Yup.
+- **Icons**: Expo Vector Icons (Feather).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 📁 Project Structure
 
 ```bash
-npm run reset-project
+src/
+├── app/                  # Expo Router file-based pages & layouts
+│   ├── (tabs)/           # Tab Bar Screens (Dashboard, Users, Favourites, Profile)
+│   ├── login/            # Authentication Screen
+│   ├── userDetail/       # Detailed User Profile Card Screen
+│   └── _layout.tsx       # Root Navigation Stack Layout
+├── components/           # Reusable UI Components
+│   ├── CustomInput/      # Form TextInputs with icons and error support
+│   ├── SafeAreaWrapper/  # Theme & Notch aware safety wrapper
+│   ├── SideDrawer/       # Custom Settings Modal drawer
+│   ├── StatCard/         # Metric cards
+│   ├── TouchableIcon/    # Hit-slop enhanced Feather icon button
+│   └── UserListItem/     # User list row item
+├── constants/            # Constants (Dynamic Themes)
+├── data/                 # Mock database JSONs (login, users, stats)
+├── store/                # Zustand stores (themeStore, userStore)
+├── styles/               # Theme-aware stylesheet hooks
+├── types/                # TypeScript type mappings
+└── utils/                # Utility helpers (storage client, search filters)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## ⚙️ Setup & Installation Instructions
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+> [!IMPORTANT]
+> This project uses **`react-native-mmkv`** for fast key-value persistence. Because it relies on custom native C++ modules, **it cannot run inside the default Expo Go app**. You must run a **Development Build** on a simulator or physical device.
 
-## Learn more
+### Prerequisites
+- Make sure you have [Node.js](https://nodejs.org/) installed (version 18 or above recommended).
+- Set up your native environment for iOS (Xcode) or Android (Android Studio) following the [Expo Native Directory Guide](https://docs.expo.dev/workflow/prebuild/).
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Install Dependencies
+In the root directory, install the project dependencies:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Generate Native Directories (Prebuild)
+Generate the `ios` and `android` platform folders:
+```bash
+npx expo prebuild
+```
 
-## Join the community
+### 3. Build and Run the App (Development Build)
+Compile and launch the app in your simulator or connected device:
 
-Join our community of developers creating universal apps.
+- **For Android Emulator / Device**:
+  ```bash
+  npx expo run:android
+  ```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **For iOS Simulator / Device**:
+  ```bash
+  npx expo run:ios
+  ```
+
+---
+
+## 🧹 Quality Assurance & Checks
+
+### Run Linter
+To verify code formatting and identify syntax errors:
+```bash
+npm run lint
+```
+
+### Run TypeScript Compilation Check
+To verify type safety across the entire application:
+```bash
+npx tsc --noEmit
+```
